@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Form</title>
+  <link rel="stylesheet" href="hstyle.css">
+</head>
+
+<body>
+
+  <div class="contact-container">
+
+    <form action="https://api.web3forms.com/submit" method="POST" class="contact-left">
+      <div class="contact-left-title">
+        <h2>Help & Support</h2>
+        <h4>Get in touch</h4>
+        <h6>Developed By DEEPAK SINGH</h6>
+        <hr>
+      </div>
+      <div class="contact-upper">
+      <img src="assets/support.svg" alt="">
+    </div>
+      <input type="hidden" name="access_key" value="755d6853-55be-4c77-8be9-1413e0b49625">
+      <input type="hidden" name="subject" value="SPARK HELP AND SUPPORT" />
+
+      <!-- Required fields -->
+      <input type="text" name="name" placeholder="Your Name" class="contact-input" required>
+      <input type="email" name="email" placeholder="Your Email" class="contact-input" required>
+      <textarea name="message" placeholder="Please Mention Your Issue/Problem You Are Facing" class="contact-input" required></textarea>
+
+      <button type="submit">
+        Submit <img src="assets/arrow_icon.png" alt="">
+      </button>
+    </form>
+
+    <div class="contact-right">
+      <img src="assets/right_img.jpg" alt="">
+    </div>
+
+  </div> <!-- Added missing closing tag for contact-container -->
+  <script src="hscript.js"></script>
+</body>
+
+</html>

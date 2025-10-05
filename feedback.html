@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spark Chat AI - Feedback</title>
+  <link rel="stylesheet" href="fstyle.css" />
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Rubik+Mono+One&display=swap');
+</style>
+</head>
+<body>
+  <div class="container">
+    <form id="feedbackForm" action="https://api.web3forms.com/submit" method="POST">
+      <h2>Feedback Form</h2>
+      <input type="hidden" name="access_key" value="755d6853-55be-4c77-8be9-1413e0b49625" />
+      <input type="hidden" name="subject" value="SPARK FEEDBACK" />
+
+
+
+      <label for="name">Your Name</label>
+      <input type="text" name="name" id="name" placeholder="Enter your name" required />
+
+      <label for="email">Email</label>
+      <input type="email" name="email" id="email" placeholder="you@example.com" required />
+
+      <label>Rating</label>
+      <div class="rating-stars">
+        <input type="radio" name="rating" id="star5" value="5/5 🌟" required />
+        <label for="star5">&#9733;</label>
+        <input type="radio" name="rating" id="star4" value="4/5 🌟" />
+        <label for="star4">&#9733;</label>
+        <input type="radio" name="rating" id="star3" value="3/5 🌟" />
+        <label for="star3">&#9733;</label>
+        <input type="radio" name="rating" id="star2" value="2/5 🌟" />
+        <label for="star2">&#9733;</label>
+        <input type="radio" name="rating" id="star1" value="1/5 🌟" />
+        <label for="star1">&#9733;</label>
+      </div>
+
+      <label for="message">Your Feedback</label>
+      <textarea name="message" id="message" rows="5" placeholder="Share your thoughts..." required></textarea>
+
+      <button type="submit">Submit Feedback</button>
+      <div class="form-message" id="formMessage"></div>
+    </form>
+  </div>
+
+  <script src="fscript.js"></script>
+</body>
+</html>

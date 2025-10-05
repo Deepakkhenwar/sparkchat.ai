@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Signup - Spark Chat AI</title>
+  <link rel="stylesheet" href="auth-style.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <div class="login_box">
+      <div class="login-header">
+        <span>Signup</span>
+      </div>
+
+      <div class="input_box">
+        <input type="email" id="newUser" class="input-field" required>
+        <label for="newUser" class="label">EMAIL ID</label>
+      </div>
+
+      <div class="input_box">
+        <input type="password" id="newPass" class="input-field" required />
+        <label for="newPass" class="label">Password</label>
+      </div>
+
+      <div class="input_box">
+        <input type="submit" class="input-submit" value="Register" onclick="registerUser()" />
+      </div>
+
+      <div class="register">
+        <span>Already have an account? <a href="index.html">Login</a></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function registerUser() {
+      const user = document.getElementById("newUser").value;
+      const pass = document.getElementById("newPass").value;
+
+      if (user && pass) {
+        localStorage.setItem("spark_user", user);
+        localStorage.setItem("spark_pass", pass);
+        alert("Signup successful! Redirecting to login...");
+        window.location.href = "index.html";
+      } else {
+        alert("Please fill in all fields.");
+      }
+    }
+  </script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBIOyNO4-RyTQQoax1nFXQYR89VrEqkD6c",
+    authDomain: "spark-chat-ai.firebaseapp.com",
+    projectId: "spark-chat-ai",
+    storageBucket: "spark-chat-ai.firebasestorage.app",
+    messagingSenderId: "526089673705",
+    appId: "1:526089673705:web:d93aa6bc081330f7cf0978",
+    measurementId: "G-NRJXF8JD4H"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  window.registerUser = async () => {
+    const email = document.getElementById("newUser").value;
+    const password = document.getElementById("newPass").value;
+
+    try {
+      await createUserWithEmailAndPassword(auth, email, password);
+      alert("Signup successful! Please login.");
+      window.location.href = "index.html";
+    } catch (error) {
+      alert("Signup failed: " + error.message);
+    }
+  };
+</script>
+
+</body>
+</html>

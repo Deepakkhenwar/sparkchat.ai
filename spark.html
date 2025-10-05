@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SPARK CHAT</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <h1 class="title">SparkChat AI</h1>
+    <h1 class="title">Hello, there! How can I help you today?</h1>
+    <h1 class="subtitle">Developed By DEEPAK SINGH</h1>
+  </header>
+
+  <!-- MODEL CHANGE -->
+  <div class="mode-selector">
+  <img src="spark_assets/mode.png" class="mode-icon" id="mode-icon" alt="Switch Mode">
+  <ul class="mode-menu" id="mode-menu">
+    <li data-mode="normal">NORMAL MODE</li>
+    <li data-mode="gpt">GPT MODE</li>
+    <li data-mode="fun">VIBE MODE</li>
+  </ul>
+</div>
+
+  <!-- Profile Dropdown -->
+  <div class="profile-dropdown">
+    <img src="spark_assets/profile.jpg" alt="profile" id="profile-icon" />
+    <ul class="dropdown hidden" id="dropdown-menu">
+      <li id="credit-count">Credits: 5000/5000 </li>
+      <li><a href="feedback.html" target="_blank">Feedback</a></li>
+      <li><a href="help.html" target="_blank">Help & Support</a></li>
+      <li><a href="donation.html"d="donate-btn">Donate</a></li>
+      <li><a href="portfolio.html" target="_blank">About DEVELOPER</a></li>
+      <li><a href="privacy.html" d="_blank">Privacy policy></li>
+      <li><a href="linktree.html" target="_blank">LinkTree</a></li>
+      <li><a href="#" onclick="logoutUser()">Logout</a></li>
+        
+      <li><button id="watch-ad-button" style="display:none;">Watch Ads to Refill Credit points</button></li>
+    </ul>
+  </div>
+  <div id="mode-label">GPT MODE</div>
+  <!-- Chat List -->
+  <div class="chat-list"></div>
+
+  <!-- Typing Area -->
+  <div class="typing-area">
+    <form class="typing-form">
+      <div class="input-wrapper">
+        <input type="text" placeholder="Enter A Prompt Here....." class="typing-input" required />
+        <button id="send-message-button" class="icon material-symbols-rounded">send</button>
+      </div>
+      <div class="action-buttons">
+        <span id="theme-toggle-button" class="icon material-symbols-rounded">light_mode</span>
+      </div>
+    </form>
+    <p class="disclaimer-text">
+      🛠️Developed with passion by Deepak Singh.🛠️<br />
+      <span class="donate-text" onclick="document.getElementById('qrModal').classList.remove('hidden')"> Support Spark AI (Click to Donate)💸</span>
+    </p>
+  </div>
+
+  <!-- QR Donation Modal -->
+  <div class="qr-modal hidden" id="qrModal">
+    <div class="qr-content">
+      <img src="spark_assets/qr.png" alt="Donate QR" class="qr-image" />
+      <button class="close-btn" onclick="closeQR()">✖</button>
+    </div>
+  </div>
+
+  <!-- Firebase Auth Protection -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBIOyNO4-RyTQQoax1nFXQYR89VrEqkD6c",
+      authDomain: "spark-chat-ai.firebaseapp.com",
+      projectId: "spark-chat-ai",
+      storageBucket: "spark-chat-ai.appspot.com",
+      messagingSenderId: "526089673705",
+      appId: "1:526089673705:web:d93aa6bc081330f7cf0978"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) window.location.href = "index.html";
+    });
+  </script>
+
+  <!-- Dropdown & QR Modal JS -->
+  <script>
+    const profileIcon = document.getElementById("profile-icon");
+    const dropdownMenu = document.getElementById("dropdown-menu");
+
+    profileIcon.addEventListener("click", (e) => {
+      e.stopPropagation();
+      dropdownMenu.classList.toggle("hidden");
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!dropdownMenu.contains(e.target) && e.target !== profileIcon) {
+        dropdownMenu.classList.add("hidden");
+      }
+    });
+
+    // QR modal open
+    document.getElementById("donate-btn").addEventListener("click", function(e) {
+      e.preventDefault();
+      document.getElementById("qrModal").classList.remove("hidden");
+    });
+
+    // Close modal
+    function closeQR() {
+      document.getElementById("qrModal").classList.add("hidden");
+    }
+  </script>
+
+  <!-- Main Script -->
+  <script type="module" src="script.js"></script>
+
+</body>
+</html>

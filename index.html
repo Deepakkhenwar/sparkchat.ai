@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login | Spark Chat AI</title>
+  <link rel="stylesheet" href="auth-style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" />
+</head>
+<body>
+
+  <div class="wrapper">
+    <div class="login_box">
+      <div class="login-header">
+        <span>Login</span>
+      </div>
+
+      <div class="input_box">
+        <input type="email" id="user" class="input-field" required />
+        <label for="user" class="label">Email ID</label>
+        <i class="bx bx-user icon"></i>
+      </div>
+
+      <div class="input_box">
+        <input type="password" id="pass" class="input-field" required />
+        <label for="pass" class="label">Password</label>
+        <i class="bx bx-lock-alt icon"></i>
+      </div>
+
+      <div class="remember-forgot">
+        <div class="remember-me">
+          <input type="checkbox" id="remember" />
+          <label for="remember">Remember me</label>
+        </div>
+        <div class="forgot">
+          <a href="error.html">Forgot password?</a>
+        </div>
+      </div>
+
+      <div class="input_box">
+  <button type="submit" class="input-submit" onclick="loginUser()">
+    <img src="https://cdn-icons-png.freepik.com/512/6791/6791384.png?uid=R205827359&ga=GA1.1.1450129085.1755960972" alt="Login Icon" />
+    Login
+  </button>
+</div>
+
+      <div class="or">
+          <span>OR</span>
+        </div>
+
+      <div class="input_box">
+  <button onclick="googleLogin()" class="input-submit">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Google_Favicon_2025.svg"/>
+    Sign in with Google
+  </button>
+</div>
+
+
+      <div class="register">
+        <span>Don't have an account? <a href="signup.html">Register</a></span>
+      </div>
+      <div class="support">
+        <span>Facing sign-up/log-in issues? <a href="help.html">Contact Us</a></span>
+      </div>
+
+      <div class="watermark">
+        <pre>              Developed By DEEPAK SINGH        </pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      GoogleAuthProvider,
+      signInWithPopup
+    } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBIOyNO4-RyTQQoax1nFXQYR89VrEqkD6c",
+      authDomain: "spark-chat-ai.firebaseapp.com",
+      projectId: "spark-chat-ai",
+      storageBucket: "spark-chat-ai.appspot.com",
+      messagingSenderId: "526089673705",
+      appId: "1:526089673705:web:d93aa6bc081330f7cf0978"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    // 🟢 Email/Password Login
+    window.loginUser = async () => {
+      const email = document.getElementById("user").value;
+      const password = document.getElementById("pass").value;
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        alert("Login successful!");
+        window.location.href = "spark.html";
+      } catch (error) {
+        console.error("Login error:", error.code, error.message);
+        alert("Login failed: " + error.message);
+      }
+    };
+
+    // 🟢 Google Sign-In
+    window.googleLogin = async () => {
+      try {
+        await signInWithPopup(auth, provider);
+        alert("Google Sign-in successful!");
+        window.location.href = "spark.html";
+      } catch (error) {
+        alert("Google login failed: " + error.message);
+      }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Spark Chat AI Donation</title>
+  <link rel="stylesheet" href="donation.css">
+</head>
+<body>
+  <!-- Glowing Purple Animated Background -->
+  <div class="glow-bg"></div>
+  <main>
+    <header>
+      <h1>
+        <img src="spark_assets/donation.png" alt="Donate" class="icon">
+        Support Spark Chat AI
+      </h1>
+      <p>A free, community-driven AI platform. Your donations power the future of SPARK CHAT AI!</p>
+    </header>
+
+    <section class="donation-info animate-glow">
+      <h2>
+        <img src="spark_assets/donorcoin.png" alt="Charity hand" class="icon">
+        Donate via UPI
+      </h2>
+      <div class="qr-box">
+        <img src="spark_assets/qr2.png" alt="UPI QR Code" class="qr-img">
+        <p class="note">Scan the UPI QR code above<br>Currently only UPI scan supported 🙏</p>
+      </div>
+    </section>
+
+    <section class="donor-form-section animate-glow">
+      <h2><img src="spark_assets/donor.png" alt="Charity hand" class="icon">Donor Information</h2>
+      <form class="donor-form" enctype="multipart/form-data">
+        <label>
+          Name*:
+          <input type="text" name="name" required>
+        </label>
+        <label>
+          Email*:
+          <input type="email" name="email" required>
+        </label>
+        <label>
+          UPI ID (optional):
+          <input type="text" name="upiid">
+        </label>
+        <label>
+          UPI Screenshot (optional, .jpg/.png):
+          <input type="file" name="upiimg" accept=".jpg,.jpeg,.png">
+        </label>
+        <label>
+          Note / Message (optional):
+          <textarea name="note" rows="3"></textarea>
+        </label>
+        <button type="submit">Submit Donation Info</button>
+      </form>
+    </section>
+
+    <footer>
+      <div class="greeting">
+        <p class="greeting">Made with 💜 for Spark Chat AI</p>
+      </div>
+      <div class="help">
+        <a href="help.html" class="help">Conatct Us</a>
+      </div>
+  </main>
+  <script src="dscript.js"></script>
+</body>
+</html>
