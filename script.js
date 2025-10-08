@@ -34,8 +34,8 @@ window.addEventListener("DOMContentLoaded", () => {
   let isResponseGenerating = false;
   let promptCredits = parseInt(localStorage.getItem("promptCredits")) || 5000;
 
-  const API_KEY = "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";
-  const API_URL = "https://openrouter.ai/api/v1/chat/completions";
+  const API_KEY = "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";
+  const API_URL = "https://https://openrouter.ai/openai/gpt-oss-20b:free/api"
 
   const systemPrompts = {
   normal: "You're Spark AI, a helpful, respectful assistant developed by Deepak Singh.Alawys respond in medium lenght response means that not larger not smaller only medium lenghth only as per required ",
@@ -127,7 +127,7 @@ Your principal goal is to deliver trustworthy, transformative support — elevat
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        model: "deepseek/deepseek-chat",
+        model: "openai/gpt-oss-20b:free/api",
         messages: messageHistory,
         temperature: 0.7
       })
@@ -247,3 +247,4 @@ Your principal goal is to deliver trustworthy, transformative support — elevat
 
   updateCreditUI();
 });
+
