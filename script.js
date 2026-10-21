@@ -34,7 +34,7 @@ window.addEventListener("DOMContentLoaded", () => {
   let isResponseGenerating = false;
   let promptCredits = parseInt(localStorage.getItem("promptCredits")) || 5000;
 
-  const API_KEY = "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";
+  const API_KEY = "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";
   const API_URL = "https://https://openrouter.ai/openai/gpt-oss-20b:free/api"
 
   const systemPrompts = {
