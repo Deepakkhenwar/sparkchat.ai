@@ -1,1 +1,8 @@
-package json code here
+{
+  "name": "sparkchat-ai",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "firebase-admin": "^13.5.0"
+  }
+}
